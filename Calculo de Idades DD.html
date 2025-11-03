@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Idade</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .result {
+            font-size: 18px;
+            color: #333;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .error {
+            color: #ff0000;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Idade</h1>
+        
+        <div class="input-group">
+            <label for="birthYear">Ano de Nascimento:</label>
+            <input type="number" id="birthYear" placeholder="Ex: 1990" min="1900" max="2024">
+            <div class="error" id="errorMessage">
+                Por favor, digite um ano válido (entre 1900 e 2024)
+            </div>
+        </div>
+        
+        <button onclick="calcularIdade()">Calcular Idade</button>
+        
+        <div class="result" id="result">
+            Sua idade é: <strong id="ageDisplay">0</strong> anos
+        </div>
+    </div>
+
+    <script>
+        function calcularIdade() {
+            const birthYearInput = document.getElementById('birthYear');
+            const resultDiv = document.getElementById('result');
+            const ageDisplay = document.getElementById('ageDisplay');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            const currentYear = new Date().getFullYear();
+            const birthYear = parseInt(birthYearInput.value);
+            
+            if (isNaN(birthYear) || birthYear < 1900 || birthYear > currentYear) {
+                errorMessage.classList.add('show');
+                resultDiv.classList.remove('show');
+                return;
+            }
+            
+            errorMessage.classList.remove('show');
+            
+            const age = currentYear - birthYear;
+            ageDisplay.textContent = age;
+            resultDiv.classList.add('show');
+        }
+        
+        document.getElementById('birthYear').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calcularIdade();
+            }
+        });
+        
+        document.getElementById('birthYear').addEventListener('input', function() {
+            document.getElementById('errorMessage').classList.remove('show');
+        });
+    </script>
+</body>
+</html>
